@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prohisin.com/sitemap.xml
