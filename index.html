@@ -9,46 +9,28 @@
   <meta property="og:title" content="ProHisin">
   <meta property="og:description" content="作品、筆記與實驗。">
   <meta property="og:url" content="https://prohisin.com">
-  <meta name="theme-color" content="#f6f2fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17141d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23b79ce8'/><stop offset='1' stop-color='%237c5cbf'/></linearGradient></defs><rect width='100' height='100' rx='28' fill='url(%23g)'/><text x='50' y='69' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-style='italic'>P</text></svg>">
   <style>
     :root {
-      --bg: #f6f2fb;
-      --bg-glow: #e9def8;
-      --fg: #2a2335;
-      --muted: #776c88;
-      --line: #e4dbef;
-      --card: rgba(255, 255, 255, .72);
+      color-scheme: light;
+      --bg: #ffffff;
+      --fg: #3b2a5c;
+      --muted: #8b7aa8;
+      --line: #ece6f5;
+      --card: #ffffff;
       --accent: #7c5cbf;
-      --accent-soft: #efe7fa;
-      --shadow: 0 1px 2px rgba(76, 52, 120, .04), 0 8px 24px rgba(76, 52, 120, .06);
+      --accent-soft: #f4effb;
+      --shadow: 0 1px 2px rgba(76, 52, 120, .05), 0 8px 24px rgba(76, 52, 120, .07);
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif TC", "Songti TC", Georgia, serif;
       --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #17141d;
-        --bg-glow: #2a2140;
-        --fg: #ece6f5;
-        --muted: #a598b8;
-        --line: #2f2939;
-        --card: rgba(255, 255, 255, .035);
-        --accent: #c3a8f0;
-        --accent-soft: #2a2238;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .25);
-      }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(900px 520px at 85% -10%, var(--bg-glow), transparent 70%),
-        radial-gradient(700px 480px at -10% 30%, var(--bg-glow), transparent 70%),
-        var(--bg);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--fg);
       font-family: var(--sans);
       line-height: 1.8;
@@ -89,8 +71,6 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       transition: background-color .25s, border-color .25s, color .25s;
     }
     .links a:hover, .links a:focus-visible {
@@ -125,8 +105,6 @@
       display: block;
       text-decoration: none;
       background: var(--card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 20px;
@@ -154,43 +132,16 @@
       letter-spacing: .04em;
     }
 
-    /* 藤蔓裝飾 */
-    :root { --vine: #ffffff; --vine-glow: rgba(124, 92, 191, .45); --vine-opacity: 1; }
-    @media (prefers-color-scheme: dark) {
-      :root { --vine: #ffffff; --vine-glow: rgba(195, 168, 240, .35); --vine-opacity: .42; }
-    }
-    body { position: relative; }
-    #vines {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: var(--vine-opacity);
-      filter: drop-shadow(0 0 2px var(--vine-glow));
-    }
-    #vines path { fill: none; stroke: var(--vine); stroke-linecap: round; stroke-linejoin: round; }
-    #vines .leaf { fill: var(--vine); fill-opacity: .55; stroke-width: .8; }
-    #vines .grow { transition-property: stroke-dashoffset; transition-timing-function: cubic-bezier(.45, .05, .35, 1); }
-    #vines .bud { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: 0 50%;
-                  transition: opacity .8s ease, transform .8s cubic-bezier(.3, 1.4, .5, 1); }
-    #vines .bud.on { opacity: 1; transform: scale(1); }
-    #vines .sway { transform-box: view-box; animation: sway 11s ease-in-out infinite alternate; }
-    @keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
-    @media (max-width: 720px) { #vines { opacity: calc(var(--vine-opacity) * .6); } }
-    .wrap { position: relative; z-index: 1; }
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <svg id="vines" aria-hidden="true"></svg>
   <main class="wrap">
 
     <header>
-      <div class="tag" id="vine-root">prohisin.com</div>
+      <div class="tag">prohisin.com</div>
       <h1>Pro<em>Hisin</em></h1>
       <!-- ✏️ 改成你自己的自我介紹 -->
       <p class="intro">嗨，我是 ProHisin。這裡放我的作品、筆記，還有各種正在實驗的東西。</p>
@@ -243,131 +194,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // ── 藤蔓：從 prohisin.com 字樣長出來，往右、往下蔓延，跟著頁面捲動 ──
-    (function () {
-      const svg = document.getElementById("vines");
-      const NS = "http://www.w3.org/2000/svg";
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const SPEED = 230; // 每秒生長幾 px
-
-      function rng(seed) { // 固定亂數，每次載入長得一樣
-        return function () {
-          seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-          let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-          return ((t ^ t >>> 14) >>> 0) / 4294967296;
-        };
-      }
-
-      function smooth(pts) { // Catmull-Rom 轉成平滑曲線
-        let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-          d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-        }
-        return d;
-      }
-
-      function draw(animate) {
-        svg.innerHTML = "";
-        svg.style.height = "0px";
-        const W = document.documentElement.clientWidth, H = innerHeight, small = W < 720;
-        svg.style.height = document.documentElement.scrollHeight + "px";
-        const r = rng(20261210);
-        const rand = (a, b) => a + r() * (b - a);
-        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-        const scale = small ? .6 : 1;
-        const timers = [];
-
-        function grow(g, x, y, ang, len, width, depth, t0) {
-          const pts = [[x, y]], step = 7, n = Math.round(len / step), branches = [], buds = [];
-          let curv = rand(-.03, .03), made = 0;
-          const target = ang; // 會蜿蜒，但大方向維持不變
-          for (let i = 1; i <= n; i++) {
-            curv = clamp(curv + rand(-.014, .014), -.045, .045);
-            ang += curv;
-            ang += (target - ang) * .07;
-            x += Math.cos(ang) * step; y += Math.sin(ang) * step;
-            pts.push([x, y]);
-            const at = t0 + i * step / SPEED;
-            if (depth > 0 && i > n * .18 && i < n * .85 && made < 3 && r() < .075) {
-              made++;
-              const side = r() < .5 ? -1 : 1;
-              branches.push([x, y, ang + side * rand(.55, 1.1), len * rand(.32, .55), width * .68, depth - 1, at]);
-            }
-            if (r() < .055) buds.push([x, y, ang + (r() < .5 ? -1 : 1) * rand(.7, 1.2), rand(5, 9) * (width / 1.6 + .3), at]);
-          }
-          // 末端捲成鬚
-          const sign = r() < .5 ? -1 : 1;
-          for (let j = 0; j < 26; j++) {
-            ang += sign * (.13 + j * .016);
-            const st = 3.4 * (1 - j / 30);
-            x += Math.cos(ang) * st; y += Math.sin(ang) * st;
-            pts.push([x, y]);
-          }
-
-          const path = document.createElementNS(NS, "path");
-          path.setAttribute("d", smooth(pts));
-          path.setAttribute("stroke-width", width.toFixed(2));
-          g.appendChild(path);
-          if (animate) {
-            const L = path.getTotalLength();
-            path.style.strokeDasharray = L;
-            path.style.strokeDashoffset = L;
-            path.classList.add("grow");
-            path.style.transitionDuration = (L / SPEED) + "s";
-            path.style.transitionDelay = t0 + "s";
-            requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = 0; }));
-          }
-
-          for (const [bx, by, ba, size, at] of buds) {
-            const leaf = document.createElementNS(NS, "path");
-            const s = size;
-            leaf.setAttribute("d", `M0 0 Q${s * .5} ${-s * .45} ${s} 0 Q${s * .5} ${s * .45} 0 0`);
-            leaf.setAttribute("class", "leaf");
-            const wrap = document.createElementNS(NS, "g");
-            wrap.setAttribute("transform", `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(ba * 180 / Math.PI).toFixed(1)})`);
-            const inner = document.createElementNS(NS, "g");
-            inner.setAttribute("class", "bud" + (animate ? "" : " on"));
-            inner.appendChild(leaf); wrap.appendChild(inner); g.appendChild(wrap);
-            if (animate) timers.push(setTimeout(() => inner.classList.add("on"), at * 1000));
-          }
-
-          for (const b of branches) grow(g, ...b);
-        }
-
-        // 起點：最上面的 prohisin.com 字樣，往右、往下蔓延
-        const tag = document.getElementById("vine-root").getBoundingClientRect();
-        const sy = scrollY, sx = scrollX;
-        const L = tag.left + sx, R = tag.right + sx, T = tag.top + sy, B = tag.bottom + sy, M = (T + B) / 2;
-        const right = clamp(W - R - 30, 160, 820);
-        const roots = [
-          [R + 8, M, -.04, right * scale],                       // 往右
-          [R + 8, M + 2, .22, right * .75 * scale],                 // 往右下
-          [L - 4, B + 2, Math.PI / 2 + .28, clamp(H * .75, 280, 680) * scale],  // 往下（沿著左側留白）
-          [L + 14, B + 4, Math.PI / 2 + .08, clamp(H * .4, 180, 380) * scale],  // 往下
-        ];
-
-        roots.forEach(([x, y, a, len], i) => {
-          const g = document.createElementNS(NS, "g");
-          g.setAttribute("class", "sway");
-          g.style.transformOrigin = `${x}px ${y}px`;
-          g.style.animationDelay = (-i * 1.7) + "s";
-          svg.appendChild(g);
-          grow(g, x, y, a, len, small ? 1.2 : 1.6, 2, animate ? .2 + i * .18 : 0);
-        });
-        return timers;
-      }
-
-      let timers = draw(!reduce);
-      let t;
-      addEventListener("resize", () => {
-        clearTimeout(t);
-        t = setTimeout(() => { timers.forEach(clearTimeout); timers = draw(false); }, 200);
-      });
-    })();
   </script>
 </body>
 </html>
