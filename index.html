@@ -140,11 +140,11 @@
     }
 
     /* ───── Projects ───── */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 28px; }
     .work { display: block; }
     .work .thumb {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       background: var(--purple-soft);
     }
@@ -154,9 +154,10 @@
       inset: 0;
       transition: transform .6s ease;
     }
-    .work:nth-child(1) .thumb::before { background: linear-gradient(135deg, #f3e6f6, #d9b9e3 60%, #b98bc9); }
-    .work:nth-child(2) .thumb::before { background: linear-gradient(160deg, #efe4f7, #c7aee6 55%, #9a79c9); }
-    .work:nth-child(3) .thumb::before { background: linear-gradient(120deg, #f6edf4, #e2c3d9 55%, #c48fb5); }
+    .work:nth-child(1) .thumb::before { background: linear-gradient(140deg, #e9d6ef, #b783c8 55%, #812d96); }
+    .work:nth-child(2) .thumb::before { background: linear-gradient(135deg, #f3e6f6, #d9b9e3 60%, #b98bc9); }
+    .work:nth-child(3) .thumb::before { background: linear-gradient(160deg, #efe4f7, #c7aee6 55%, #9a79c9); }
+    .work:nth-child(4) .thumb::before { background: linear-gradient(120deg, #f6edf4, #e2c3d9 55%, #c48fb5); }
     .work .thumb span {
       position: absolute;
       inset: 0;
@@ -300,6 +301,14 @@
           <p>作品</p>
         </div>
         <div class="grid">
+          <a class="work" href="/Study/">
+            <div class="thumb"><span>Study</span></div>
+            <div class="meta">
+              <div class="url">prohisin.com/Study</div>
+              <h3>期末暴衝｜讀書進度</h3>
+              <p>期末共筆讀書進度，歡迎留言督促。</p>
+            </div>
+          </a>
           <!-- ✏️ 做好子網站後，把 div 換成 a 並加上 href，拿掉 badge -->
           <div class="work">
             <div class="thumb"><span>Blog</span></div>
@@ -337,6 +346,14 @@
         </div>
         <!-- ✏️ 有新動態就在最上面加一個 <li> -->
         <ul class="news">
+          <li>
+            <a class="row" href="/Study/">
+              <time datetime="2026-12-10">2026.12.10</time>
+              <span class="cat">作品</span>
+              <span class="title">新增「期末暴衝｜讀書進度」</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
           <li>
             <div class="row">
               <time datetime="2026-12-10">2026.12.10</time>
