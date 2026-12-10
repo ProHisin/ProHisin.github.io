@@ -143,6 +143,105 @@
       color: var(--muted);
     }
 
+    /* ───── Song of the Day（今日の一曲） ───── */
+    #song[hidden] { display: none; }
+    .song {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px;
+      border: 1px solid var(--purple-line);
+    }
+    .song .cover {
+      display: block;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(140deg, #e9d6ef, #b783c8 55%, #812d96);
+      overflow: hidden;
+    }
+    .song .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .song a.cover:hover img, .song a.cover:focus-visible img { transform: scale(1.05); }
+    .song .date { font-family: var(--serif); font-size: 17px; color: var(--purple); letter-spacing: .06em; }
+    .song .name {
+      margin: 6px 0 2px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.25;
+      color: var(--purple-deep);
+    }
+    .song .artist { margin: 0; font-size: 14px; color: var(--muted); letter-spacing: .08em; }
+    .song blockquote {
+      margin: 22px 0 0;
+      padding: 4px 0 4px 18px;
+      border-left: 1px solid var(--purple);
+      font-size: 15px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .song blockquote:empty { display: none; }
+    .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .song .btn { padding: 10px 24px; font-size: 11px; }
+    .song-empty { text-align: center; color: var(--muted); font-size: 14px; }
+    button.btn { background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+    button.btn:disabled { opacity: .45; cursor: default; }
+    button.btn:disabled:hover { background: #fff; color: var(--purple); }
+    .owner-link {
+      margin-top: 10px;
+      background: none;
+      border: 0;
+      color: #fff;
+      opacity: .45;
+      font: inherit;
+      font-size: 10px;
+      letter-spacing: .2em;
+      cursor: pointer;
+    }
+    .owner-link:hover { opacity: 1; }
+
+    /* 編輯視窗 */
+    dialog.panel {
+      width: min(560px, calc(100vw - 24px));
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      border: 1px solid var(--purple-line);
+      color: var(--fg);
+      font-family: var(--sans);
+    }
+    dialog.panel::backdrop { background: rgba(58, 42, 66, .35); }
+    .panel .inner { padding: 28px 28px 24px; }
+    .panel h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--purple); }
+    .panel .hint { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .panel label.field { display: block; margin: 18px 0 6px; font-size: 11px; letter-spacing: .24em; color: var(--purple); }
+    .panel input[type=password], .panel textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      font: inherit;
+      font-size: 14px;
+      color: var(--fg);
+      background: #fff;
+      resize: vertical;
+    }
+    .panel input:focus, .panel textarea:focus { outline: none; border-color: var(--purple); }
+    .panel .foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .panel .foot .left { margin-right: auto; }
+    .panel .msg { margin: 12px 0 0; font-size: 13px; color: var(--purple); min-height: 1em; }
+    .tracks { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line); }
+    .tracks li { border-bottom: 1px solid var(--line); }
+    .tracks label { display: grid; grid-template-columns: 18px 44px 1fr auto; align-items: center; gap: 12px; padding: 8px 6px; cursor: pointer; }
+    .tracks label:hover { background: var(--purple-soft); }
+    .tracks input { accent-color: var(--purple); margin: 0; }
+    .tracks img, .tracks .noimg { width: 44px; height: 44px; object-fit: cover; background: var(--purple-soft); display: block; }
+    .tracks .t { min-width: 0; line-height: 1.4; }
+    .tracks .t b { display: block; font-weight: 500; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tracks .t span { font-size: 12px; color: var(--muted); }
+    .tracks time { font-family: var(--serif); font-size: 15px; color: var(--purple); }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--muted); cursor: pointer; }
+    .toggle input { accent-color: var(--purple); }
+
     /* ───── Projects ───── */
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 28px; }
     .work { display: block; }
@@ -282,6 +381,10 @@
       .news .row { grid-template-columns: auto 1fr; gap: 6px 14px; padding: 18px 8px; }
       .news .title { grid-column: 1 / -1; }
       .news .arrow { display: none; }
+      .song { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+      .song .cover { max-width: 280px; width: 100%; margin: 0 auto; }
+      .tracks label { grid-template-columns: 18px 40px 1fr; }
+      .tracks time { display: none; }
     }
   </style>
 </head>
@@ -291,6 +394,7 @@
     <div class="wrap">
       <a class="logo" href="#top">ProHisin</a>
       <ul class="nav">
+        <li><a href="#song">Song</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#news">News</a></li>
         <li class="hide-sm"><a href="#links">Links</a></li>
@@ -309,6 +413,17 @@
         <span class="divider" aria-hidden="true"></span>
       </div>
     </div>
+
+    <section id="song" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Song of the Day</h2>
+          <p>今日の一曲</p>
+        </div>
+        <!-- 內容由 song.json 產生；本人登入後可從 Spotify 今天聽過的歌裡選 -->
+        <div id="songBody"></div>
+      </div>
+    </section>
 
     <section id="projects">
       <div class="wrap">
@@ -341,6 +456,14 @@
         </div>
         <!-- ✏️ 有新動態就在最上面加一個 <li> -->
         <ul class="news">
+          <li>
+            <a class="row" href="#song">
+              <time datetime="2026-12-11">2026.12.11</time>
+              <span class="cat">網站</span>
+              <span class="title">首頁新增「今日の一曲」</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
           <li>
             <a class="row" href="/Study/">
               <time datetime="2026-12-10">2026.12.10</time>
@@ -396,11 +519,314 @@
         <a href="#top">Top</a>
       </nav>
       <small>© <span id="year">2026</span> ProHisin</small>
+      <div><button type="button" class="owner-link" id="ownerBtn">本人</button></div>
     </div>
   </footer>
 
+  <!-- 本人登入：GitHub token -->
+  <dialog class="panel" id="loginDlg">
+    <form class="inner" method="dialog" id="loginForm">
+      <h3>Owner</h3>
+      <p class="hint">貼上 GitHub Fine-grained token（只開 ProHisin.github.io 這個 repo 的 Contents 讀寫權限）。token 只存在這台裝置的瀏覽器裡。</p>
+      <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off" required>
+      <p class="msg" id="loginMsg"></p>
+      <div class="foot">
+        <button type="button" class="btn" value="cancel" id="loginCancel">取消</button>
+        <button type="submit" class="btn" id="loginOk">登入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 選今日の一曲 -->
+  <dialog class="panel" id="pickDlg">
+    <form class="inner" id="pickForm">
+      <h3>今日の一曲</h3>
+      <p class="hint" id="pickHint">從 Spotify 今天聽過的歌裡選一首。</p>
+      <div id="pickArea"></div>
+      <label class="toggle" id="allToggle" hidden><input type="checkbox" id="showAll"> 也顯示今天以前的最近播放</label>
+      <label class="field" for="reasonInput">中選理由</label>
+      <textarea id="reasonInput" rows="4" maxlength="500" placeholder="為什麼是這首？"></textarea>
+      <p class="msg" id="pickMsg"></p>
+      <div class="foot">
+        <button type="button" class="btn left" id="logoutBtn">登出</button>
+        <button type="button" class="btn" id="pickCancel">取消</button>
+        <button type="submit" class="btn" id="pickSave" disabled>放上首頁</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ═════════ 今日の一曲 ═════════
+       訪客：讀同目錄的 song.json 顯示。
+       本人：頁尾「本人」→ GitHub token 登入 → 連結 Spotify（PKCE，純前端）
+             → 從今天聽過的歌選一首、寫理由 → 透過 GitHub API 寫回 song.json。 */
+    const CONFIG = {
+      owner: "ProHisin",
+      repo: "ProHisin.github.io",
+      branch: "main",
+      file: "song.json",
+      // ✏️ Spotify Developer Dashboard 建立 App 後的 Client ID（公開資訊，可以放這裡）
+      spotifyClientId: "",
+      // ✏️ 要和 Spotify App 設定的 Redirect URI 完全一樣
+      spotifyRedirect: "https://prohisin.com/",
+      historyMax: 366
+    };
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ls = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+    const localDate = d => { const x = d ? new Date(d) : new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+    const dotDate = s => (s || "").replaceAll("-", ".");
+    const hhmm = d => { const x = new Date(d); return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
+
+    let GH_TOKEN = ls.get("home_gh_token") || "";
+    let songData = { songs: [] };
+
+    /* ---------- 顯示 ---------- */
+    function render() {
+      const sec = $("#song"), body = $("#songBody");
+      const cur = songData.songs[0];
+      if (!cur && !GH_TOKEN) { sec.hidden = true; return; }
+      sec.hidden = false;
+      const editBtn = GH_TOKEN ? `<button type="button" class="btn" id="editSong">${cur && cur.date === localDate() ? "換一首" : "選今日の一曲"}</button>` : "";
+      if (!cur) { body.innerHTML = `<p class="song-empty">還沒有選歌。</p><div class="more">${editBtn}</div>`; }
+      else {
+        const t = cur.track;
+        const cover = t.image ? `<img src="${esc(t.image)}" alt="${esc(t.album)}" loading="lazy">` : "";
+        body.innerHTML = `
+          <article class="song">
+            <a class="cover" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="在 Spotify 聽 ${esc(t.name)}">${cover}</a>
+            <div>
+              <time class="date" datetime="${esc(cur.date)}">${esc(dotDate(cur.date))}</time>
+              <h3 class="name">${esc(t.name)}</h3>
+              <p class="artist">${esc(t.artists)}${t.album ? ` ・ ${esc(t.album)}` : ""}</p>
+              <blockquote>${esc(cur.reason)}</blockquote>
+              <div class="actions">
+                <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Listen on Spotify <span aria-hidden="true">→</span></a>
+                ${editBtn}
+              </div>
+            </div>
+          </article>`;
+      }
+      const b = $("#editSong"); if (b) b.onclick = openPicker;
+    }
+
+    /* ---------- GitHub ---------- */
+    const ghApi = p => `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}${p}`;
+    const ghHdrs = extra => Object.assign({ Accept: "application/vnd.github+json" }, GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {}, extra);
+    const b64enc = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+
+    async function loadSong() {
+      try {
+        let r;
+        if (GH_TOKEN) { // 本人直接讀 repo，不用等 Pages 重新部署
+          r = await fetch(ghApi(`/contents/${CONFIG.file}?ref=${CONFIG.branch}&t=${Date.now()}`), { headers: ghHdrs({ Accept: "application/vnd.github.raw+json" }), cache: "no-store" });
+        }
+        if (!r || !r.ok) r = await fetch(`${CONFIG.file}?t=${Date.now()}`, { cache: "no-store" });
+        if (r.ok) { const d = await r.json(); if (d && Array.isArray(d.songs)) songData = d; }
+      } catch (e) {}
+      render();
+    }
+
+    async function saveSong(entry) {
+      const meta = await fetch(ghApi(`/contents/${CONFIG.file}?ref=${CONFIG.branch}&t=${Date.now()}`), { headers: ghHdrs(), cache: "no-store" });
+      if (meta.status === 401) throw new Error("GitHub token 無效或過期，請登出後重新登入");
+      let sha, data = { songs: [] };
+      if (meta.ok) {
+        const m = await meta.json(); sha = m.sha;
+        try { const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m.content.replace(/\n/g, "")), c => c.charCodeAt(0)))); if (Array.isArray(d.songs)) data = d; } catch (e) {}
+      } else if (meta.status !== 404) throw new Error(`讀取 song.json 失敗 (${meta.status})`);
+      data.songs = [entry, ...data.songs.filter(s => s.date !== entry.date)].slice(0, CONFIG.historyMax);
+      const r = await fetch(ghApi(`/contents/${CONFIG.file}`), {
+        method: "PUT", headers: ghHdrs({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ message: `今日の一曲 ${entry.date}：${entry.track.name}`, content: b64enc(JSON.stringify(data, null, 2) + "\n"), branch: CONFIG.branch, ...(sha ? { sha } : {}) })
+      });
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? "token 沒有這個 repo 的寫入權限" : r.status === 409 ? "同時有其他修改，請再按一次" : `儲存失敗 (${r.status})`);
+      songData = data;
+    }
+
+    /* ---------- Spotify（Authorization Code + PKCE） ---------- */
+    const SP_SCOPE = "user-read-recently-played";
+    const rand = n => { const a = crypto.getRandomValues(new Uint8Array(n)); return Array.from(a, b => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[b % 62]).join(""); };
+    const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+    async function spotifyLogin() {
+      const verifier = rand(64), state = rand(16);
+      const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+      sessionStorage.setItem("sp_verifier", verifier);
+      sessionStorage.setItem("sp_state", state);
+      location.href = "https://accounts.spotify.com/authorize?" + new URLSearchParams({
+        response_type: "code", client_id: CONFIG.spotifyClientId, scope: SP_SCOPE,
+        redirect_uri: CONFIG.spotifyRedirect, code_challenge_method: "S256", code_challenge: challenge, state
+      });
+    }
+
+    async function spotifyToken(params) {
+      const r = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: CONFIG.spotifyClientId, ...params })
+      });
+      if (!r.ok) throw new Error(`Spotify 登入失敗 (${r.status})`);
+      const j = await r.json();
+      const old = JSON.parse(ls.get("sp_token") || "{}");
+      const tok = { access: j.access_token, refresh: j.refresh_token || old.refresh, exp: Date.now() + (j.expires_in - 60) * 1000 };
+      ls.set("sp_token", JSON.stringify(tok));
+      return tok;
+    }
+
+    // 從 Spotify 授權頁回來時處理 ?code=
+    async function handleSpotifyCallback() {
+      const q = new URLSearchParams(location.search);
+      if (!q.has("code") && !q.has("error")) return false;
+      const code = q.get("code"), state = q.get("state");
+      const verifier = sessionStorage.getItem("sp_verifier"), expect = sessionStorage.getItem("sp_state");
+      sessionStorage.removeItem("sp_verifier"); sessionStorage.removeItem("sp_state");
+      history.replaceState(null, "", location.pathname + "#song");
+      if (!code || !verifier || state !== expect) return "Spotify 沒有完成授權";
+      try { await spotifyToken({ grant_type: "authorization_code", code, redirect_uri: CONFIG.spotifyRedirect, code_verifier: verifier }); return true; }
+      catch (e) { return e.message; }
+    }
+
+    async function spotifyAccess() {
+      let tok = JSON.parse(ls.get("sp_token") || "null");
+      if (!tok) return null;
+      if (Date.now() > tok.exp) {
+        if (!tok.refresh) { ls.del("sp_token"); return null; }
+        try { tok = await spotifyToken({ grant_type: "refresh_token", refresh_token: tok.refresh }); }
+        catch (e) { ls.del("sp_token"); return null; }
+      }
+      return tok.access;
+    }
+
+    async function recentlyPlayed() {
+      const access = await spotifyAccess();
+      if (!access) return null;
+      const r = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=50", { headers: { Authorization: `Bearer ${access}` } });
+      if (r.status === 401) { ls.del("sp_token"); return null; }
+      if (r.status === 403) throw new Error("Spotify 拒絕存取（App 需要在 Dashboard 的 User Management 加入你的帳號）");
+      if (!r.ok) throw new Error(`讀取 Spotify 播放紀錄失敗 (${r.status})`);
+      const j = await r.json();
+      const seen = new Set(), out = [];
+      for (const it of j.items || []) { // 新到舊，同一首只留最後一次播放
+        const t = it.track;
+        if (!t || !t.id || seen.has(t.id)) continue;
+        seen.add(t.id);
+        const imgs = (t.album && t.album.images) || [];
+        out.push({
+          playedAt: it.played_at,
+          track: {
+            id: t.id, name: t.name,
+            artists: (t.artists || []).map(a => a.name).join(", "),
+            album: t.album ? t.album.name : "",
+            image: imgs[0] ? imgs[0].url : "",
+            thumb: imgs.length ? imgs[imgs.length - 1].url : "",
+            url: (t.external_urls && t.external_urls.spotify) || `https://open.spotify.com/track/${t.id}`
+          }
+        });
+      }
+      return out;
+    }
+
+    /* ---------- 選歌視窗 ---------- */
+    let plays = [], chosen = null;
+    const pickMsg = t => { $("#pickMsg").textContent = t || ""; };
+
+    function renderTracks() {
+      const today = localDate(), all = $("#showAll").checked;
+      const list = all ? plays : plays.filter(p => localDate(p.playedAt) === today);
+      $("#allToggle").hidden = !plays.length;
+      if (!list.length) {
+        $("#pickArea").innerHTML = `<p class="hint">${plays.length ? "今天還沒有聽歌紀錄（Spotify 只會記錄播放超過 30 秒的歌，可能晚幾分鐘出現）。" : "最近沒有播放紀錄。"}</p>`;
+      } else {
+        $("#pickArea").innerHTML = `<ul class="tracks">${list.map(p => `
+          <li><label>
+            <input type="radio" name="track" value="${esc(p.track.id)}"${chosen && chosen.id === p.track.id ? " checked" : ""}>
+            ${p.track.thumb ? `<img src="${esc(p.track.thumb)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
+            <span class="t"><b>${esc(p.track.name)}</b><span>${esc(p.track.artists)}</span></span>
+            <time datetime="${esc(p.playedAt)}">${localDate(p.playedAt) === today ? hhmm(p.playedAt) : dotDate(localDate(p.playedAt)).slice(5)}</time>
+          </label></li>`).join("")}</ul>`;
+        $("#pickArea").querySelectorAll("input[name=track]").forEach(i => i.onchange = () => {
+          chosen = plays.find(p => p.track.id === i.value).track; $("#pickSave").disabled = false;
+        });
+      }
+      $("#pickSave").disabled = !chosen;
+    }
+
+    async function openPicker() {
+      const dlg = $("#pickDlg");
+      const cur = songData.songs[0];
+      const isToday = cur && cur.date === localDate();
+      chosen = isToday ? cur.track : null;
+      $("#reasonInput").value = isToday ? cur.reason || "" : "";
+      $("#showAll").checked = false;
+      $("#allToggle").hidden = true;
+      pickMsg("");
+      if (!dlg.open) dlg.showModal();
+
+      if (!CONFIG.spotifyClientId) {
+        $("#pickArea").innerHTML = `<p class="hint">還沒設定 Spotify Client ID（index.html 裡的 CONFIG.spotifyClientId）。</p>`;
+        $("#pickSave").disabled = !chosen; return;
+      }
+      $("#pickArea").innerHTML = `<p class="hint">讀取 Spotify 播放紀錄中…</p>`;
+      try {
+        const r = await recentlyPlayed();
+        if (!r) {
+          $("#pickArea").innerHTML = `<button type="button" class="btn" id="spLogin">連結 Spotify</button>`;
+          $("#spLogin").onclick = spotifyLogin;
+          $("#pickSave").disabled = !chosen; return;
+        }
+        plays = r;
+        renderTracks();
+      } catch (e) { $("#pickArea").innerHTML = `<p class="hint">${esc(e.message)}</p>`; }
+    }
+
+    $("#showAll").onchange = renderTracks;
+    $("#pickCancel").onclick = () => $("#pickDlg").close();
+    $("#pickForm").onsubmit = async e => {
+      e.preventDefault();
+      if (!chosen) return;
+      const entry = { date: localDate(), track: { ...chosen }, reason: $("#reasonInput").value.trim() };
+      delete entry.track.thumb;
+      $("#pickSave").disabled = true; pickMsg("儲存中…");
+      try { await saveSong(entry); render(); $("#pickDlg").close(); $("#song").scrollIntoView(); }
+      catch (err) { pickMsg(err.message); $("#pickSave").disabled = false; }
+    };
+
+    /* ---------- 本人登入 ---------- */
+    $("#ownerBtn").onclick = () => {
+      if (GH_TOKEN) { openPicker(); return; }
+      $("#tokenInput").value = ""; $("#loginMsg").textContent = ""; $("#loginDlg").showModal();
+    };
+    $("#loginCancel").onclick = () => $("#loginDlg").close();
+    $("#loginForm").onsubmit = async e => {
+      e.preventDefault();
+      const t = $("#tokenInput").value.trim(); if (!t) return;
+      $("#loginMsg").textContent = "確認中…";
+      try {
+        const r = await fetch(ghApi(""), { headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${t}` } });
+        const j = r.ok ? await r.json() : null;
+        if (!j || !(j.permissions && j.permissions.push)) throw new Error("token 無效，或沒有這個 repo 的寫入權限");
+        GH_TOKEN = t; ls.set("home_gh_token", t);
+        $("#loginDlg").close();
+        await loadSong(); openPicker();
+      } catch (err) { $("#loginMsg").textContent = err.message; }
+    };
+    $("#logoutBtn").onclick = () => {
+      GH_TOKEN = ""; ls.del("home_gh_token"); ls.del("sp_token");
+      $("#pickDlg").close(); render();
+    };
+
+    (async () => {
+      const cb = await handleSpotifyCallback();
+      await loadSong();
+      if (cb && GH_TOKEN) { await openPicker(); if (cb !== true) pickMsg(cb); }
+    })();
   </script>
 </body>
 </html>
