@@ -9,124 +9,151 @@
   <meta property="og:title" content="ProHisin">
   <meta property="og:description" content="作品、筆記與實驗。">
   <meta property="og:url" content="https://prohisin.com">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffb454' font-family='monospace' font-weight='700'>P</text></svg>">
+  <meta name="theme-color" content="#f6f2fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17141d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23b79ce8'/><stop offset='1' stop-color='%237c5cbf'/></linearGradient></defs><rect width='100' height='100' rx='28' fill='url(%23g)'/><text x='50' y='69' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-style='italic'>P</text></svg>">
   <style>
     :root {
-      --bg: #f6f4ef;
-      --fg: #1a1a1a;
-      --muted: #6b6b6b;
-      --line: #e2ded4;
-      --card: #ffffff;
-      --accent: #d9480f;
-      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --bg: #f6f2fb;
+      --bg-glow: #e9def8;
+      --fg: #2a2335;
+      --muted: #776c88;
+      --line: #e4dbef;
+      --card: rgba(255, 255, 255, .72);
+      --accent: #7c5cbf;
+      --accent-soft: #efe7fa;
+      --shadow: 0 1px 2px rgba(76, 52, 120, .04), 0 8px 24px rgba(76, 52, 120, .06);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif TC", "Songti TC", Georgia, serif;
       --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111111;
-        --fg: #ededed;
-        --muted: #9a9a9a;
-        --line: #2a2a2a;
-        --card: #181818;
-        --accent: #ffb454;
+        --bg: #17141d;
+        --bg-glow: #2a2140;
+        --fg: #ece6f5;
+        --muted: #a598b8;
+        --line: #2f2939;
+        --card: rgba(255, 255, 255, .035);
+        --accent: #c3a8f0;
+        --accent-soft: #2a2238;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .25);
       }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 85% -10%, var(--bg-glow), transparent 70%),
+        radial-gradient(700px 480px at -10% 30%, var(--bg-glow), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--fg);
       font-family: var(--sans);
-      line-height: 1.7;
+      line-height: 1.8;
     }
     a { color: inherit; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 72px 24px 48px; }
+    ::selection { background: var(--accent); color: #fff; }
+    .wrap { max-width: 700px; margin: 0 auto; padding: 96px 24px 56px; }
 
     /* 頂部 */
     header .tag {
-      font-family: var(--mono);
       font-size: 13px;
       color: var(--accent);
-      letter-spacing: .04em;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
     h1 {
-      font-family: var(--mono);
-      font-size: clamp(40px, 9vw, 64px);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(48px, 11vw, 76px);
       line-height: 1.05;
-      margin: 12px 0 20px;
-      letter-spacing: -0.03em;
+      margin: 14px 0 22px;
+      letter-spacing: -0.02em;
     }
-    h1 .cursor {
-      display: inline-block;
-      width: .55em; height: .9em;
-      background: var(--accent);
-      vertical-align: -0.08em;
-      margin-left: 4px;
-      animation: blink 1.1s steps(1) infinite;
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
     }
-    @keyframes blink { 50% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { h1 .cursor { animation: none; } }
-    .intro { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0; }
+    .intro { font-size: 18px; color: var(--muted); max-width: 32em; margin: 0; }
 
     /* 連結列 */
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
     .links a {
       display: inline-block;
-      font-family: var(--mono);
       font-size: 14px;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 18px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--card);
-      transition: border-color .15s, color .15s;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color .25s, border-color .25s, color .25s;
     }
-    .links a:hover, .links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .links a:hover, .links a:focus-visible {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     /* 區塊 */
-    section { margin-top: 64px; }
+    section { margin-top: 80px; }
     h2 {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--muted);
-      margin: 0 0 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--fg);
+      margin: 0 0 20px;
+    }
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--line), transparent);
     }
 
     /* 專案卡片 */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
     .card {
       display: block;
       text-decoration: none;
       background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px;
-      transition: transform .15s, border-color .15s;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, border-color .3s ease;
     }
-    a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
-    .card .url { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-    .card h3 { margin: 6px 0 4px; font-size: 17px; }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .card.soon { opacity: .55; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
+    .card .url { font-size: 12px; color: var(--accent); letter-spacing: .02em; }
+    .card h3 { margin: 6px 0 4px; font-size: 17px; font-weight: 600; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .card.soon { opacity: .6; }
 
     /* 近況 */
     .log { list-style: none; margin: 0; padding: 0; }
-    .log li { display: flex; gap: 16px; padding: 8px 0; }
-    .log time { font-family: var(--mono); font-size: 13px; color: var(--muted); flex: 0 0 auto; padding-top: 2px; }
+    .log li { display: flex; gap: 18px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .log li:last-child { border-bottom: 0; }
+    .log time { font-size: 13px; color: var(--accent); flex: 0 0 auto; padding-top: 2px; font-variant-numeric: tabular-nums; }
 
     footer {
-      margin-top: 72px;
-      padding-top: 20px;
+      margin-top: 88px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
-      font-family: var(--mono);
       font-size: 12px;
       color: var(--muted);
+      letter-spacing: .04em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -134,8 +161,8 @@
   <main class="wrap">
 
     <header>
-      <div class="tag">~/prohisin.com</div>
-      <h1>ProHisin<span class="cursor" aria-hidden="true"></span></h1>
+      <div class="tag">prohisin.com</div>
+      <h1>Pro<em>Hisin</em></h1>
       <!-- ✏️ 改成你自己的自我介紹 -->
       <p class="intro">嗨，我是 ProHisin。這裡放我的作品、筆記，還有各種正在實驗的東西。</p>
 
