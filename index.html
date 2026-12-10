@@ -155,9 +155,8 @@
       transition: transform .6s ease;
     }
     .work:nth-child(1) .thumb::before { background: linear-gradient(140deg, #e9d6ef, #b783c8 55%, #812d96); }
-    .work:nth-child(2) .thumb::before { background: linear-gradient(135deg, #f3e6f6, #d9b9e3 60%, #b98bc9); }
-    .work:nth-child(3) .thumb::before { background: linear-gradient(160deg, #efe4f7, #c7aee6 55%, #9a79c9); }
-    .work:nth-child(4) .thumb::before { background: linear-gradient(120deg, #f6edf4, #e2c3d9 55%, #c48fb5); }
+    .work.soon .thumb::before { background: linear-gradient(135deg, #f4f3f5, #e4e2e6); }
+    .work.soon .thumb span { color: #a8a4ac; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; font-style: normal; }
     .work .thumb span {
       position: absolute;
       inset: 0;
@@ -168,13 +167,26 @@
       font-size: 34px;
       color: #fff;
       letter-spacing: .04em;
+      text-align: center;
+      line-height: 1.2;
+      align-content: center;
+    }
+    .work .thumb span b {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: .5em;
+      text-indent: .5em;
     }
     a.work:hover .thumb::before, a.work:focus-visible .thumb::before { transform: scale(1.06); }
     .work .meta { padding: 16px 2px 0; }
     .work .url { font-size: 11px; letter-spacing: .14em; color: var(--purple); text-transform: uppercase; }
     .work h3 { margin: 4px 0 2px; font-size: 16px; font-weight: 600; }
     .work p { margin: 0; font-size: 13px; color: var(--muted); }
-    .badge {
+    .badge-unused {
       display: inline-block;
       margin-left: 6px;
       padding: 0 8px;
@@ -302,38 +314,17 @@
         </div>
         <div class="grid">
           <a class="work" href="/Study/">
-            <div class="thumb"><span>Study</span></div>
+            <div class="thumb"><span>Study<b>期末暴讀</b></span></div>
             <div class="meta">
               <div class="url">prohisin.com/Study</div>
               <h3>期末暴衝｜讀書進度</h3>
               <p>期末共筆讀書進度，歡迎留言督促。</p>
             </div>
           </a>
-          <!-- ✏️ 做好子網站後，把 div 換成 a 並加上 href，拿掉 badge -->
-          <div class="work">
-            <div class="thumb"><span>Blog</span></div>
-            <div class="meta">
-              <div class="url">blog.prohisin.com</div>
-              <h3>部落格 <span class="badge">SOON</span></h3>
-              <p>學習筆記與心得。</p>
-            </div>
-          </div>
-          <div class="work">
-            <div class="thumb"><span>Game</span></div>
-            <div class="meta">
-              <div class="url">game.prohisin.com</div>
-              <h3>多人小遊戲 <span class="badge">SOON</span></h3>
-              <p>用 Cloudflare 做的即時對戰。</p>
-            </div>
-          </div>
-          <div class="work">
-            <div class="thumb"><span>API</span></div>
-            <div class="meta">
-              <div class="url">api.prohisin.com</div>
-              <h3>API 實驗場 <span class="badge">SOON</span></h3>
-              <p>Cloudflare Workers 的各種小實驗。</p>
-            </div>
-          </div>
+          <!-- ✏️ 做好新作品後，把其中一張換成像 Study 那樣的完整卡片 -->
+          <div class="work soon"><div class="thumb"><span>Coming Soon</span></div></div>
+          <div class="work soon"><div class="thumb"><span>Coming Soon</span></div></div>
+          <div class="work soon"><div class="thumb"><span>Coming Soon</span></div></div>
         </div>
       </div>
     </section>
