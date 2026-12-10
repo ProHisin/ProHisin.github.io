@@ -182,9 +182,23 @@
       word-break: break-word;
     }
     .song blockquote:empty { display: none; }
-    .song .player { display: block; width: 100%; max-width: 340px; height: 80px; margin-top: 24px; border: 0; border-radius: 12px; }
-    .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .player { display: block; width: 100%; max-width: 340px; height: 80px; margin: 24px auto 0; border: 0; border-radius: 12px; }
+    .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
     .song .btn { padding: 10px 24px; font-size: 11px; }
+
+    /* 月曆：點有選歌的日子看那天的歌 */
+    .cal { max-width: 300px; margin: 40px auto 0; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-family: var(--serif); font-size: 20px; color: var(--purple); letter-spacing: .06em; }
+    .cal-nav { width: 32px; height: 32px; border: 0; background: none; color: var(--purple); font-size: 22px; line-height: 1; cursor: pointer; }
+    .cal-nav:disabled { opacity: .2; cursor: default; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--line); padding-top: 8px; }
+    .cal-grid > * { display: grid; place-items: center; aspect-ratio: 1 / 1; font-family: var(--serif); font-size: 15px; }
+    .cal .wd { aspect-ratio: auto; padding-bottom: 4px; font-family: var(--sans); font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+    .cal .day { color: #c9bfcf; }
+    .cal button.day { position: relative; border: 0; background: none; color: var(--purple); cursor: pointer; transition: background-color .25s ease; }
+    .cal button.day::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: currentColor; }
+    .cal button.day:hover, .cal button.day:focus-visible { background: var(--purple-soft); }
+    .cal button.day.on { background: var(--purple); color: #fff; }
     .song-empty { text-align: center; color: var(--muted); font-size: 14px; }
     button.btn { background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
     button.btn:disabled { opacity: .45; cursor: default; }
@@ -588,14 +602,17 @@
 
     let GH_TOKEN = ls.get("home_gh_token") || "";
     let songData = { songs: [] };
+    let viewDate = "", calMonth = ""; // 正在看哪一天、月曆顯示哪個月（YYYY-MM）
 
     /* ---------- 顯示 ---------- */
     function render() {
       const sec = $("#song"), body = $("#songBody");
-      const cur = songData.songs[0];
+      const latest = songData.songs[0];
+      const cur = songData.songs.find(s => s.date === viewDate) || latest;
       if (!cur && !GH_TOKEN) { sec.hidden = true; return; }
       sec.hidden = false;
-      const editBtn = GH_TOKEN ? `<button type="button" class="btn" id="editSong">${cur && cur.date === localDate() ? "換一首" : "選今日の一曲"}</button>` : "";
+      if (cur) { viewDate = cur.date; if (!calMonth) calMonth = cur.date.slice(0, 7); }
+      const editBtn = GH_TOKEN && cur === latest ? `<button type="button" class="btn" id="editSong">${cur && cur.date === localDate() ? "換一首" : "選今日の一曲"}</button>` : "";
       if (!cur) { body.innerHTML = `<p class="song-empty">還沒有選歌。</p><div class="more">${editBtn}</div>`; }
       else {
         const t = cur.track;
@@ -608,15 +625,45 @@
               <h3 class="name">${esc(t.name)}</h3>
               <p class="artist">${esc(t.artists)}${t.album ? ` ・ ${esc(t.album)}` : ""}</p>
               <blockquote>${esc(cur.reason)}</blockquote>
-              ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="Spotify 試聽：${esc(t.name)}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
               <div class="actions">
                 <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Listen on Spotify <span aria-hidden="true">→</span></a>
                 ${editBtn}
               </div>
             </div>
-          </article>`;
+          </article>
+          ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="Spotify 試聽：${esc(t.name)}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
+          ${calendar()}`;
+        body.querySelectorAll(".cal [data-date]").forEach(el => el.onclick = () => { viewDate = el.dataset.date; render(); });
+        body.querySelectorAll(".cal [data-step]").forEach(el => el.onclick = () => { calMonth = shiftMonth(calMonth, +el.dataset.step); render(); });
       }
       const b = $("#editSong"); if (b) b.onclick = openPicker;
+    }
+
+    /* ---------- 月曆 ---------- */
+    const shiftMonth = (ym, n) => { const [y, m] = ym.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+    function calendar() {
+      const byDate = new Map(songData.songs.map(s => [s.date, s]));
+      const months = songData.songs.map(s => s.date.slice(0, 7)).sort();
+      const first = months[0], last = [months[months.length - 1], localDate().slice(0, 7)].sort()[1];
+      const [y, m] = calMonth.split("-").map(Number);
+      const lead = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
+      let cells = "S M T W T F S".split(" ").map(w => `<span class="wd">${w}</span>`).join("");
+      cells += "<span></span>".repeat(lead);
+      for (let d = 1; d <= days; d++) {
+        const date = `${calMonth}-${String(d).padStart(2, "0")}`, song = byDate.get(date);
+        cells += song
+          ? `<button type="button" class="day has${date === viewDate ? " on" : ""}" data-date="${date}" title="${esc(song.track.name)}" aria-label="${esc(dotDate(date))}：${esc(song.track.name)}"${date === viewDate ? ' aria-current="date"' : ""}>${d}</button>`
+          : `<span class="day">${d}</span>`;
+      }
+      return `
+        <div class="cal">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" data-step="-1" aria-label="上個月"${calMonth <= first ? " disabled" : ""}>‹</button>
+            <span>${y}.${String(m).padStart(2, "0")}</span>
+            <button type="button" class="cal-nav" data-step="1" aria-label="下個月"${calMonth >= last ? " disabled" : ""}>›</button>
+          </div>
+          <div class="cal-grid">${cells}</div>
+        </div>`;
     }
 
     /* ---------- GitHub ---------- */
@@ -796,7 +843,7 @@
       const entry = { date: localDate(), track: { ...chosen }, reason: $("#reasonInput").value.trim() };
       delete entry.track.thumb;
       $("#pickSave").disabled = true; pickMsg("儲存中…");
-      try { await saveSong(entry); render(); $("#pickDlg").close(); $("#song").scrollIntoView(); }
+      try { await saveSong(entry); viewDate = entry.date; calMonth = entry.date.slice(0, 7); render(); $("#pickDlg").close(); $("#song").scrollIntoView(); }
       catch (err) { pickMsg(err.message); $("#pickSave").disabled = false; }
     };
 
