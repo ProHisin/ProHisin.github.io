@@ -182,7 +182,8 @@
       word-break: break-word;
     }
     .song blockquote:empty { display: none; }
-    .song .player { display: block; width: 100%; height: 80px; margin-top: 24px; border: 0; border-radius: 12px; }
+    .song .player-frame { margin-top: 24px; padding: 6px; border: 1px solid var(--purple); background: var(--purple-soft); }
+    .song .player { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; }
     .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .song .btn { padding: 10px 24px; font-size: 11px; }
     .song-empty { text-align: center; color: var(--muted); font-size: 14px; }
@@ -572,6 +573,8 @@
       spotifyClientId: "8faf21230c9b42bbb8e9f8c1920380ec",
       // ✏️ 要和 Spotify App 設定的 Redirect URI 完全一樣
       spotifyRedirect: "https://prohisin.com/",
+      // ✏️ 試聽播放器配色："" = 跟著專輯封面自動配色，"0" = 深灰色主題
+      spotifyTheme: "",
       historyMax: 366
     };
 
@@ -608,7 +611,7 @@
               <h3 class="name">${esc(t.name)}</h3>
               <p class="artist">${esc(t.artists)}${t.album ? ` ・ ${esc(t.album)}` : ""}</p>
               <blockquote>${esc(cur.reason)}</blockquote>
-              ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="Spotify 試聽：${esc(t.name)}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
+              ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<div class="player-frame"><iframe class="player" title="Spotify 試聽：${esc(t.name)}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator${CONFIG.spotifyTheme ? `&theme=${CONFIG.spotifyTheme}` : ""}" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>` : ""}
               <div class="actions">
                 <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Listen on Spotify <span aria-hidden="true">→</span></a>
                 ${editBtn}
