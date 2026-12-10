@@ -182,7 +182,8 @@
       word-break: break-word;
     }
     .song blockquote:empty { display: none; }
-    .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .song .player { display: block; width: 100%; height: 80px; margin-top: 24px; border: 0; border-radius: 12px; }
+    .song .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .song .btn { padding: 10px 24px; font-size: 11px; }
     .song-empty { text-align: center; color: var(--muted); font-size: 14px; }
     button.btn { background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
@@ -607,6 +608,7 @@
               <h3 class="name">${esc(t.name)}</h3>
               <p class="artist">${esc(t.artists)}${t.album ? ` ・ ${esc(t.album)}` : ""}</p>
               <blockquote>${esc(cur.reason)}</blockquote>
+              ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="Spotify 試聽：${esc(t.name)}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
               <div class="actions">
                 <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Listen on Spotify <span aria-hidden="true">→</span></a>
                 ${editBtn}
