@@ -332,6 +332,7 @@
       transition: transform .6s ease;
     }
     .work:nth-child(1) .thumb::before { background: linear-gradient(140deg, #e9d6ef, #b783c8 55%, #812d96); }
+    .work:nth-child(2) .thumb::before { background: linear-gradient(140deg, #f6eff8, #c99bd6 50%, #5b1d6b); }
     .work.soon .thumb::before { background: linear-gradient(135deg, #f4f3f5, #e4e2e6); }
     .work.soon .thumb span { color: #a8a4ac; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; font-style: normal; }
     .work .thumb span {
@@ -540,7 +541,14 @@
             </div>
           </a>
           <!-- ✏️ 做好新作品後，把其中一張換成像 Study 那樣的完整卡片 -->
-          <div class="work soon"><div class="thumb"><span data-i18n="soon">Coming Soon</span></div></div>
+          <a class="work" href="/daily-char/">
+            <div class="thumb"><span>Daily<b>每日一字</b></span></div>
+            <div class="meta">
+              <div class="url">prohisin.com/daily-char</div>
+              <h3 data-i18n="daily.title">每日一字</h3>
+              <p data-i18n="daily.desc">中文猜字遊戲，六次機會猜出今天的字。</p>
+            </div>
+          </a>
           <div class="work soon"><div class="thumb"><span data-i18n="soon">Coming Soon</span></div></div>
           <div class="work soon"><div class="thumb"><span data-i18n="soon">Coming Soon</span></div></div>
         </div>
@@ -555,6 +563,14 @@
         </div>
         <!-- ✏️ 有新動態就在最上面加一個 <li>；想要翻譯就加 data-i18n="news.nX"，並在 script 的 I18N 每個語言補上同名的字串（沒補的語言會顯示原本的中文） -->
         <ul class="news">
+          <li>
+            <a class="row" href="/daily-char/">
+              <time datetime="2026-12-14">2026.12.14</time>
+              <span class="cat" data-i18n="cat.work">作品</span>
+              <span class="title" data-i18n="news.n5">新增「每日一字」</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
           <li>
             <a class="row" href="#song">
               <time datetime="2026-12-11">2026.12.11</time>
@@ -674,10 +690,11 @@
         "meta.desc": "ProHisin 的個人網站：作品、筆記與實驗。",
         "hero.sub": "作品 ・ 筆記 ・ 實驗",
         "song.sub": "今日の一曲", "projects.sub": "作品", "news.sub": "最新動態", "links.sub": "聯絡與連結",
+        "daily.title": "每日一字", "daily.desc": "中文猜字遊戲，六次機會猜出今天的字。",
         "study.title": "期末暴衝｜讀書進度", "study.desc": "期末共筆讀書進度，歡迎留言督促。",
         "soon": "Coming Soon",
         "cat.site": "網站", "cat.work": "作品", "cat.domain": "網域",
-        "news.n4": "首頁新增「今日の一曲」", "news.n3": "新增「期末暴衝｜讀書進度」",
+        "news.n5": "新增「每日一字」", "news.n4": "首頁新增「今日の一曲」", "news.n3": "新增「期末暴衝｜讀書進度」",
         "news.n2": "prohisin.com 正式上線", "news.n1": "取得 prohisin.com 網域",
         "owner": "本人", "cancel": "取消", "login": "登入", "logout": "登出",
         "login.hint": "貼上 GitHub Fine-grained token（只開 ProHisin.github.io 這個 repo 的 Contents 讀寫權限）。token 只存在這台裝置的瀏覽器裡。",
@@ -703,10 +720,11 @@
         "meta.desc": "ProHisin's personal site: projects, notes and experiments.",
         "hero.sub": "Projects ・ Notes ・ Experiments",
         "song.sub": "Today's pick", "projects.sub": "Works", "news.sub": "Latest updates", "links.sub": "Contact & links",
+        "daily.title": "Daily Character", "daily.desc": "A Chinese character guessing game. Six tries to find today’s character.",
         "study.title": "Finals Sprint | Study Progress", "study.desc": "Shared study progress for finals. Leave a comment to keep me on track.",
         "soon": "Coming Soon",
         "cat.site": "Site", "cat.work": "Project", "cat.domain": "Domain",
-        "news.n4": "Added “Song of the Day” to the home page", "news.n3": "Added “Finals Sprint | Study Progress”",
+        "news.n5": "Added “Daily Character”", "news.n4": "Added “Song of the Day” to the home page", "news.n3": "Added “Finals Sprint | Study Progress”",
         "news.n2": "prohisin.com is live", "news.n1": "Registered the prohisin.com domain",
         "owner": "Owner", "cancel": "Cancel", "login": "Sign in", "logout": "Sign out",
         "login.hint": "Paste a GitHub fine-grained token (with Contents read/write access to the ProHisin.github.io repo only). The token is stored only in this device's browser.",
@@ -732,10 +750,11 @@
         "meta.desc": "ProHisin の個人サイト：作品、ノート、実験。",
         "hero.sub": "作品 ・ ノート ・ 実験",
         "song.sub": "今日の一曲", "projects.sub": "作品", "news.sub": "お知らせ", "links.sub": "連絡先・リンク",
+        "daily.title": "今日の一字", "daily.desc": "漢字当てゲーム。6回以内に今日の一字を当てよう。",
         "study.title": "期末ラストスパート｜勉強の進み具合", "study.desc": "期末試験に向けた共有ノートの進み具合です。コメントで応援してください。",
         "soon": "Coming Soon",
         "cat.site": "サイト", "cat.work": "作品", "cat.domain": "ドメイン",
-        "news.n4": "トップページに「今日の一曲」を追加", "news.n3": "「期末ラストスパート｜勉強の進み具合」を追加",
+        "news.n5": "「今日の一字」を追加", "news.n4": "トップページに「今日の一曲」を追加", "news.n3": "「期末ラストスパート｜勉強の進み具合」を追加",
         "news.n2": "prohisin.com を公開", "news.n1": "prohisin.com ドメインを取得",
         "owner": "本人", "cancel": "キャンセル", "login": "ログイン", "logout": "ログアウト",
         "login.hint": "GitHub の Fine-grained token を貼り付けてください（ProHisin.github.io リポジトリの Contents 読み書き権限のみ）。token はこの端末のブラウザにだけ保存されます。",
@@ -761,10 +780,11 @@
         "meta.desc": "Личный сайт ProHisin: проекты, заметки и эксперименты.",
         "hero.sub": "Проекты ・ Заметки ・ Эксперименты",
         "song.sub": "Песня дня", "projects.sub": "Работы", "news.sub": "Новости", "links.sub": "Контакты и ссылки",
+        "daily.title": "Иероглиф дня", "daily.desc": "Игра-угадайка с китайскими иероглифами: шесть попыток, чтобы найти иероглиф дня.",
         "study.title": "Финальный рывок | Прогресс учёбы", "study.desc": "Общий прогресс подготовки к экзаменам. Оставляйте комментарии, чтобы подбодрить.",
         "soon": "Скоро",
         "cat.site": "Сайт", "cat.work": "Проект", "cat.domain": "Домен",
-        "news.n4": "На главной появилась «Песня дня»", "news.n3": "Добавлен проект «Финальный рывок | Прогресс учёбы»",
+        "news.n5": "Добавлена игра «Иероглиф дня»", "news.n4": "На главной появилась «Песня дня»", "news.n3": "Добавлен проект «Финальный рывок | Прогресс учёбы»",
         "news.n2": "Сайт prohisin.com запущен", "news.n1": "Зарегистрирован домен prohisin.com",
         "owner": "Владелец", "cancel": "Отмена", "login": "Войти", "logout": "Выйти",
         "login.hint": "Вставьте fine-grained токен GitHub (только с правом чтения и записи Contents для репозитория ProHisin.github.io). Токен хранится только в браузере этого устройства.",
@@ -790,10 +810,11 @@
         "meta.desc": "Trang cá nhân của ProHisin: dự án, ghi chú và thử nghiệm.",
         "hero.sub": "Dự án ・ Ghi chú ・ Thử nghiệm",
         "song.sub": "Bài hát hôm nay", "projects.sub": "Tác phẩm", "news.sub": "Tin mới", "links.sub": "Liên hệ & liên kết",
+        "daily.title": "Chữ Hán mỗi ngày", "daily.desc": "Trò chơi đoán chữ Hán: sáu lượt để tìm ra chữ của hôm nay.",
         "study.title": "Nước rút cuối kỳ | Tiến độ ôn thi", "study.desc": "Tiến độ ôn thi cuối kỳ qua ghi chú chung, hãy để lại bình luận để đốc thúc nhé.",
         "soon": "Sắp ra mắt",
         "cat.site": "Trang web", "cat.work": "Dự án", "cat.domain": "Tên miền",
-        "news.n4": "Trang chủ có thêm mục “Bài hát hôm nay”", "news.n3": "Thêm dự án “Nước rút cuối kỳ | Tiến độ ôn thi”",
+        "news.n5": "Thêm trò chơi “Chữ Hán mỗi ngày”", "news.n4": "Trang chủ có thêm mục “Bài hát hôm nay”", "news.n3": "Thêm dự án “Nước rút cuối kỳ | Tiến độ ôn thi”",
         "news.n2": "prohisin.com chính thức ra mắt", "news.n1": "Đã đăng ký tên miền prohisin.com",
         "owner": "Chủ trang", "cancel": "Hủy", "login": "Đăng nhập", "logout": "Đăng xuất",
         "login.hint": "Dán GitHub fine-grained token (chỉ cấp quyền đọc/ghi Contents cho repo ProHisin.github.io). Token chỉ được lưu trong trình duyệt của thiết bị này.",
@@ -819,10 +840,11 @@
         "meta.desc": "Die persönliche Website von ProHisin: Projekte, Notizen und Experimente.",
         "hero.sub": "Projekte ・ Notizen ・ Experimente",
         "song.sub": "Song des Tages", "projects.sub": "Arbeiten", "news.sub": "Neuigkeiten", "links.sub": "Kontakt & Links",
+        "daily.title": "Zeichen des Tages", "daily.desc": "Ein Ratespiel mit chinesischen Schriftzeichen: sechs Versuche für das Zeichen des Tages.",
         "study.title": "Endspurt | Lernfortschritt", "study.desc": "Gemeinsamer Lernfortschritt für die Abschlussprüfungen. Hinterlasst gern einen Kommentar zur Motivation.",
         "soon": "Demnächst",
         "cat.site": "Website", "cat.work": "Projekt", "cat.domain": "Domain",
-        "news.n4": "„Song des Tages“ auf der Startseite hinzugefügt", "news.n3": "„Endspurt | Lernfortschritt“ hinzugefügt",
+        "news.n5": "„Zeichen des Tages“ hinzugefügt", "news.n4": "„Song des Tages“ auf der Startseite hinzugefügt", "news.n3": "„Endspurt | Lernfortschritt“ hinzugefügt",
         "news.n2": "prohisin.com ist online", "news.n1": "Domain prohisin.com registriert",
         "owner": "Inhaber", "cancel": "Abbrechen", "login": "Anmelden", "logout": "Abmelden",
         "login.hint": "Füge ein GitHub Fine-grained Token ein (nur mit Lese- und Schreibrechten für Contents im Repo ProHisin.github.io). Das Token wird nur im Browser dieses Geräts gespeichert.",
