@@ -18,10 +18,12 @@
 // ✏️ Firebase 主控台 → 專案設定 → 你的應用程式 → 網頁應用程式的 firebaseConfig（公開資訊，可以放這裡）
 // apiKey 留空時，登入按鈕不會出現。
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyCCr7y1uyFmURxoPYOF8enzagxqlgWRCS0",
+  authDomain: "prohisin.firebaseapp.com",
+  projectId: "prohisin",
+  storageBucket: "prohisin.firebasestorage.app",
+  messagingSenderId: "769652003579",
+  appId: "1:769652003579:web:70a3a8ee22f0b9dfbf965e"
 };
 const FIREBASE_VERSION = "13.5.1";
 
