@@ -31,7 +31,7 @@ const FIREBASE_CONFIG = {
 const FIREBASE_VERSION = "13.5.1";
 // ✏️ 站長本人的 Google 帳號 UID（Firebase 主控台 → Authentication → 使用者，登入一次後就會出現）。
 // 這個帳號登入時才會出現編輯功能；Firestore 規則也要填同一個 UID，才是真正的權限控管。
-const OWNER_UID = "";
+const OWNER_UID = "B4CLj3y69abz4xrhlosdRWUZS553";
 
 // 網站內容存在 Firestore 的 site/{name}，欄位 json 是整份資料的 JSON 字串。
 const docUrl = name => `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/site/${encodeURIComponent(name)}`;
