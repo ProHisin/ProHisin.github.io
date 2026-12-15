@@ -142,6 +142,33 @@
       width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--purple);
     }
 
+    /* Google 登入（Firebase Auth）：沒填設定前整塊隱藏 */
+    .auth { position: relative; }
+    .auth-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border: 1px solid var(--purple-line); background: #fff; color: var(--purple);
+      font: inherit; font-size: 11px; letter-spacing: .16em; line-height: 1.6;
+      white-space: nowrap; cursor: pointer; transition: border-color .3s ease, background-color .3s ease;
+    }
+    .auth-btn:hover, .auth-btn:focus-visible, .auth.open .auth-btn { border-color: var(--purple); }
+    .auth-btn svg { width: 13px; height: 13px; flex: none; }
+    .auth-btn img { width: 20px; height: 20px; margin: -2px 0; border-radius: 50%; flex: none; }
+    .auth-btn .auth-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+    .auth-menu {
+      position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; min-width: 220px; padding: 8px 0;
+      background: #fff; border: 1px solid var(--purple-line); box-shadow: 0 18px 40px -18px rgba(91, 29, 107, .35);
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+    }
+    .auth.open .auth-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .22s ease; }
+    .auth-menu .who { padding: 4px 20px 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; font-size: 13px; line-height: 1.5; }
+    .auth-menu .who small { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+    .auth-menu button {
+      display: block; width: 100%; padding: 9px 20px; border: 0; background: none; color: var(--fg); text-align: left;
+      font: inherit; font-size: 14px; letter-spacing: .04em; cursor: pointer;
+    }
+    .auth-menu button:hover, .auth-menu button:focus-visible { outline: none; background: var(--purple-soft); color: var(--purple); }
+
     /* ───── 主視覺 ───── */
     .hero {
       position: relative;
@@ -453,6 +480,8 @@
       .header-right { gap: 14px; }
       .lang-btn { padding: 4px 8px; gap: 5px; letter-spacing: .08em; }
       .lang-menu { right: -4px; }
+      .auth-btn { padding: 4px 8px; letter-spacing: .08em; }
+      .auth-btn .auth-name { display: none; }
       .hero { padding: 92px 0 84px; }
       .hero::before { inset: 20px 16px; }
       .grid { grid-template-columns: 1fr; gap: 32px; }
@@ -497,6 +526,17 @@
             <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
           </button>
           <div class="lang-menu" id="langMenu" role="menu" aria-labelledby="langBtn"></div>
+        </div>
+        <!-- Google 登入：設定寫在最下方 FIREBASE_CONFIG -->
+        <div class="auth" id="auth" hidden>
+          <button type="button" class="auth-btn" id="authBtn" aria-haspopup="menu" aria-expanded="false" aria-label="登入" data-i18n-attr="aria-label:login">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+            <span class="auth-name" id="authLabel" data-i18n="login">登入</span>
+          </button>
+          <div class="auth-menu" id="authMenu" role="menu" aria-labelledby="authBtn">
+            <div class="who"><span id="authName"></span><small id="authEmail"></small></div>
+            <button type="button" role="menuitem" id="authOut" data-i18n="logout">登出</button>
+          </div>
         </div>
       </div>
     </div>
@@ -696,7 +736,7 @@
         "cat.site": "網站", "cat.work": "作品", "cat.domain": "網域",
         "news.n5": "新增「每日一字」", "news.n4": "首頁新增「今日の一曲」", "news.n3": "新增「期末暴衝｜讀書進度」",
         "news.n2": "prohisin.com 正式上線", "news.n1": "取得 prohisin.com 網域",
-        "owner": "本人", "cancel": "取消", "login": "登入", "logout": "登出",
+        "owner": "本人", "cancel": "取消", "login": "登入", "logout": "登出", "auth.error": "Google 登入失敗，請再試一次。",
         "login.hint": "貼上 GitHub Fine-grained token（只開 ProHisin.github.io 這個 repo 的 Contents 讀寫權限）。token 只存在這台裝置的瀏覽器裡。",
         "pick.title": "今日の一曲", "pick.hint": "從 Spotify 今天聽過的歌裡選一首。",
         "pick.showAll": "也顯示今天以前的最近播放", "pick.reason": "中選理由", "pick.reasonPh": "為什麼是這首？", "pick.save": "放上首頁",
@@ -726,7 +766,7 @@
         "cat.site": "Site", "cat.work": "Project", "cat.domain": "Domain",
         "news.n5": "Added “Daily Character”", "news.n4": "Added “Song of the Day” to the home page", "news.n3": "Added “Finals Sprint | Study Progress”",
         "news.n2": "prohisin.com is live", "news.n1": "Registered the prohisin.com domain",
-        "owner": "Owner", "cancel": "Cancel", "login": "Sign in", "logout": "Sign out",
+        "owner": "Owner", "cancel": "Cancel", "login": "Sign in", "logout": "Sign out", "auth.error": "Google sign-in failed. Please try again.",
         "login.hint": "Paste a GitHub fine-grained token (with Contents read/write access to the ProHisin.github.io repo only). The token is stored only in this device's browser.",
         "pick.title": "Song of the Day", "pick.hint": "Pick one of the songs you played on Spotify today.",
         "pick.showAll": "Also show recent plays from before today", "pick.reason": "Why this song", "pick.reasonPh": "Why this one?", "pick.save": "Post to home page",
@@ -756,7 +796,7 @@
         "cat.site": "サイト", "cat.work": "作品", "cat.domain": "ドメイン",
         "news.n5": "「今日の一字」を追加", "news.n4": "トップページに「今日の一曲」を追加", "news.n3": "「期末ラストスパート｜勉強の進み具合」を追加",
         "news.n2": "prohisin.com を公開", "news.n1": "prohisin.com ドメインを取得",
-        "owner": "本人", "cancel": "キャンセル", "login": "ログイン", "logout": "ログアウト",
+        "owner": "本人", "cancel": "キャンセル", "login": "ログイン", "logout": "ログアウト", "auth.error": "Google ログインに失敗しました。もう一度お試しください。",
         "login.hint": "GitHub の Fine-grained token を貼り付けてください（ProHisin.github.io リポジトリの Contents 読み書き権限のみ）。token はこの端末のブラウザにだけ保存されます。",
         "pick.title": "今日の一曲", "pick.hint": "今日 Spotify で聴いた曲から一曲選んでください。",
         "pick.showAll": "今日より前の再生履歴も表示", "pick.reason": "選んだ理由", "pick.reasonPh": "なぜこの曲？", "pick.save": "トップに載せる",
@@ -786,7 +826,7 @@
         "cat.site": "Сайт", "cat.work": "Проект", "cat.domain": "Домен",
         "news.n5": "Добавлена игра «Иероглиф дня»", "news.n4": "На главной появилась «Песня дня»", "news.n3": "Добавлен проект «Финальный рывок | Прогресс учёбы»",
         "news.n2": "Сайт prohisin.com запущен", "news.n1": "Зарегистрирован домен prohisin.com",
-        "owner": "Владелец", "cancel": "Отмена", "login": "Войти", "logout": "Выйти",
+        "owner": "Владелец", "cancel": "Отмена", "login": "Войти", "logout": "Выйти", "auth.error": "Не удалось войти через Google. Попробуйте ещё раз.",
         "login.hint": "Вставьте fine-grained токен GitHub (только с правом чтения и записи Contents для репозитория ProHisin.github.io). Токен хранится только в браузере этого устройства.",
         "pick.title": "Песня дня", "pick.hint": "Выберите одну из песен, которые вы слушали сегодня в Spotify.",
         "pick.showAll": "Показать и прослушивания до сегодняшнего дня", "pick.reason": "Почему эта песня", "pick.reasonPh": "Почему именно она?", "pick.save": "Опубликовать на главной",
@@ -816,7 +856,7 @@
         "cat.site": "Trang web", "cat.work": "Dự án", "cat.domain": "Tên miền",
         "news.n5": "Thêm trò chơi “Chữ Hán mỗi ngày”", "news.n4": "Trang chủ có thêm mục “Bài hát hôm nay”", "news.n3": "Thêm dự án “Nước rút cuối kỳ | Tiến độ ôn thi”",
         "news.n2": "prohisin.com chính thức ra mắt", "news.n1": "Đã đăng ký tên miền prohisin.com",
-        "owner": "Chủ trang", "cancel": "Hủy", "login": "Đăng nhập", "logout": "Đăng xuất",
+        "owner": "Chủ trang", "cancel": "Hủy", "login": "Đăng nhập", "logout": "Đăng xuất", "auth.error": "Đăng nhập Google thất bại. Vui lòng thử lại.",
         "login.hint": "Dán GitHub fine-grained token (chỉ cấp quyền đọc/ghi Contents cho repo ProHisin.github.io). Token chỉ được lưu trong trình duyệt của thiết bị này.",
         "pick.title": "Bài hát hôm nay", "pick.hint": "Chọn một bài trong số những bài bạn đã nghe trên Spotify hôm nay.",
         "pick.showAll": "Hiện cả những bài đã nghe trước hôm nay", "pick.reason": "Lý do chọn", "pick.reasonPh": "Vì sao là bài này?", "pick.save": "Đăng lên trang chủ",
@@ -846,7 +886,7 @@
         "cat.site": "Website", "cat.work": "Projekt", "cat.domain": "Domain",
         "news.n5": "„Zeichen des Tages“ hinzugefügt", "news.n4": "„Song des Tages“ auf der Startseite hinzugefügt", "news.n3": "„Endspurt | Lernfortschritt“ hinzugefügt",
         "news.n2": "prohisin.com ist online", "news.n1": "Domain prohisin.com registriert",
-        "owner": "Inhaber", "cancel": "Abbrechen", "login": "Anmelden", "logout": "Abmelden",
+        "owner": "Inhaber", "cancel": "Abbrechen", "login": "Anmelden", "logout": "Abmelden", "auth.error": "Google-Anmeldung fehlgeschlagen. Bitte erneut versuchen.",
         "login.hint": "Füge ein GitHub Fine-grained Token ein (nur mit Lese- und Schreibrechten für Contents im Repo ProHisin.github.io). Das Token wird nur im Browser dieses Geräts gespeichert.",
         "pick.title": "Song des Tages", "pick.hint": "Wähle einen Song, den du heute auf Spotify gehört hast.",
         "pick.showAll": "Auch Wiedergaben vor heute anzeigen", "pick.reason": "Warum dieser Song", "pick.reasonPh": "Warum gerade dieser?", "pick.save": "Auf der Startseite zeigen",
@@ -1254,6 +1294,64 @@
       await loadSong();
       if (cb && GH_TOKEN) { await openPicker(); if (cb !== true) pickMsg(cb); }
     })();
+  </script>
+  <!-- ═════════ Google 登入（Firebase Authentication）═════════
+       ✏️ 到 Firebase 主控台建立網頁應用程式後，把 firebaseConfig 的值貼到下面（這些都是公開資訊，可以放這裡）。
+       apiKey 留空時，登入按鈕不會出現。
+       同網域的其他頁面（例如 /daily-char/）用同一組設定初始化 Firebase，就會共用登入狀態。 -->
+  <script type="module">
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      appId: ""
+    };
+
+    if (FIREBASE_CONFIG.apiKey) {
+      const V = "13.5.1";
+      const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+      const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } =
+        await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+      const auth = getAuth(initializeApp(FIREBASE_CONFIG));
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      const box = document.getElementById("auth"), btn = document.getElementById("authBtn"), label = document.getElementById("authLabel");
+      const close = () => { box.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+      let user = null;
+
+      onAuthStateChanged(auth, u => {
+        user = u; close();
+        btn.querySelector("img")?.remove();
+        btn.querySelector("svg").hidden = !!u;
+        if (u) {
+          const name = u.displayName || u.email || "";
+          label.removeAttribute("data-i18n"); label.textContent = name;
+          if (u.photoURL) { const img = new Image(); img.src = u.photoURL; img.alt = ""; img.referrerPolicy = "no-referrer"; btn.prepend(img); }
+          btn.removeAttribute("data-i18n-attr"); btn.setAttribute("aria-label", name);
+          document.getElementById("authName").textContent = u.displayName || "";
+          document.getElementById("authEmail").textContent = u.email || "";
+        } else {
+          label.dataset.i18n = "login"; label.textContent = t("login");
+          btn.dataset.i18nAttr = "aria-label:login"; btn.setAttribute("aria-label", t("login"));
+        }
+        box.hidden = false;
+        // 給其他程式用：window.siteUser 是目前登入的人（沒登入是 null）
+        window.siteUser = u;
+        document.dispatchEvent(new CustomEvent("site-auth", { detail: u }));
+      });
+
+      btn.onclick = async () => {
+        if (user) { const open = box.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); return; }
+        try { await signInWithPopup(auth, provider); }
+        catch (e) {
+          if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") { console.error(e); alert(t("auth.error")); }
+        }
+      };
+      document.getElementById("authOut").onclick = () => { close(); signOut(auth); };
+      document.addEventListener("click", e => { if (!box.contains(e.target)) close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    }
   </script>
 </body>
 </html>
