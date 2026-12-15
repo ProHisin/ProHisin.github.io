@@ -142,6 +142,10 @@
       width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--purple);
     }
 
+    /* Google 登入按鈕（/auth.js），外觀對齊語言按鈕 */
+    .auth { --sa-color: var(--purple); --sa-bg: #fff; --sa-border: 1px solid var(--purple-line); --sa-height: 30px; --sa-font-size: 11px; --sa-spacing: .16em; --sa-menu-accent: var(--purple); }
+    .auth:empty { display: none; }
+
     /* ───── 主視覺 ───── */
     .hero {
       position: relative;
@@ -498,6 +502,8 @@
           </button>
           <div class="lang-menu" id="langMenu" role="menu" aria-labelledby="langBtn"></div>
         </div>
+        <!-- Google 登入：全站共用的 /auth.js 會把按鈕放進來 -->
+        <div class="auth" data-site-auth></div>
       </div>
     </div>
   </header>
@@ -1255,5 +1261,6 @@
       if (cb && GH_TOKEN) { await openPicker(); if (cb !== true) pickMsg(cb); }
     })();
   </script>
+  <script type="module" src="/auth.js"></script>
 </body>
 </html>
