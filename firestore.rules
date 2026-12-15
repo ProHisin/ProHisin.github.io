@@ -1,0 +1,12 @@
+// Firestore 安全規則（貼到 Firebase 主控台 → Firestore → 規則，按「發布」）
+// 網站內容放在 site/{name}（例如 site/song、site/study）：任何人可以讀，只有站長的 Google 帳號可以寫。
+// 站長 UID 要和 auth.js 裡的 OWNER_UID 一樣。
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == "B4CLj3y69abz4xrhlosdRWUZS553";
+    }
+  }
+}

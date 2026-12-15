@@ -13,6 +13,9 @@
      window.siteAuth.user              目前登入的人（沒登入是 null）
      window.siteAuth.signIn() / signOut()
      window.siteAuth.getIdToken()      之後要接後端（例如 Cloudflare Workers）驗證身分時用
+     window.siteAuth.isOwner           登入的是不是站長本人（OWNER_UID）
+     window.siteAuth.saveDoc(name, data)  站長把資料寫進 Firestore 的 site/{name}（只有站長有權限）
+   公開讀取資料：siteDocUrl(name) 的 Firestore REST 網址，或直接用下面的 window.siteLoadDoc(name, 備用 JSON 網址)。
      document.addEventListener("site-auth", e => e.detail)   登入狀態改變時觸發（detail 是 user 或 null） */
 
 // ✏️ Firebase 主控台 → 專案設定 → 你的應用程式 → 網頁應用程式的 firebaseConfig（公開資訊，可以放這裡）
@@ -26,6 +29,22 @@ const FIREBASE_CONFIG = {
   appId: "1:769652003579:web:70a3a8ee22f0b9dfbf965e"
 };
 const FIREBASE_VERSION = "13.5.1";
+// ✏️ 站長本人的 Google 帳號 UID（Firebase 主控台 → Authentication → 使用者，登入一次後就會出現）。
+// 這個帳號登入時才會出現編輯功能；Firestore 規則也要填同一個 UID，才是真正的權限控管。
+const OWNER_UID = "B4CLj3y69abz4xrhlosdRWUZS553";
+
+// 網站內容存在 Firestore 的 site/{name}，欄位 json 是整份資料的 JSON 字串。
+const docUrl = name => `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/site/${encodeURIComponent(name)}`;
+// 任何人都能讀：先讀 Firestore，沒有的話讀舊的 JSON 檔（還沒搬家前的資料）。
+window.siteLoadDoc = async (name, fallbackUrl) => {
+  try {
+    const r = await fetch(`${docUrl(name)}?key=${FIREBASE_CONFIG.apiKey}`, { cache: "no-store" });
+    if (r.ok) { const d = await r.json(); const j = d.fields && d.fields.json && d.fields.json.stringValue; if (j) return JSON.parse(j); }
+  } catch (e) {}
+  if (!fallbackUrl) return null;
+  const r = await fetch(`${fallbackUrl}${fallbackUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
+  return r.ok ? r.json() : null;
+};
 
 const TEXT = {
   zh: { in: "登入", out: "登出", err: "Google 登入失敗，請再試一次。" },
@@ -63,7 +82,7 @@ const CSS = `
 
 const listeners = new Set();
 window.siteAuth = {
-  user: null, ready: false,
+  user: null, ready: false, isOwner: false,
   signIn: async () => {}, signOut: async () => {}, getIdToken: async () => null,
   onChange(cb) { listeners.add(cb); if (this.ready) cb(this.user); return () => listeners.delete(cb); }
 };
@@ -86,6 +105,16 @@ if (FIREBASE_CONFIG.apiKey) {
   };
   sa.signOut = () => signOut(auth);
   sa.getIdToken = () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null);
+  sa.saveDoc = async (name, data) => {
+    const token = await sa.getIdToken();
+    if (!token) throw new Error("not-signed-in");
+    const r = await fetch(`${docUrl(name)}?updateMask.fieldPaths=json&key=${FIREBASE_CONFIG.apiKey}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: { json: { stringValue: JSON.stringify(data) } } })
+    });
+    if (!r.ok) { const e = new Error(`save-failed-${r.status}`); e.status = r.status; throw e; }
+  };
 
   const style = document.createElement("style");
   style.textContent = CSS;
@@ -131,7 +160,7 @@ if (FIREBASE_CONFIG.apiKey) {
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   onAuthStateChanged(auth, u => {
-    sa.user = u; sa.ready = true; draw();
+    sa.user = u; sa.ready = true; sa.isOwner = !!(u && OWNER_UID && u.uid === OWNER_UID); draw();
     listeners.forEach(cb => cb(u));
     document.dispatchEvent(new CustomEvent("site-auth", { detail: u }));
   });
