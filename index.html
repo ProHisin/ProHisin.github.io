@@ -293,7 +293,7 @@
     .panel h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--purple); }
     .panel .hint { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
     .panel label.field { display: block; margin: 18px 0 6px; font-size: 11px; letter-spacing: .24em; color: var(--purple); }
-    .panel input[type=password], .panel textarea {
+    .panel input[type=password], .panel input[type=text], .panel textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--line);
@@ -651,6 +651,8 @@
       <p class="hint" id="pickHint" data-i18n="pick.hint">從 Spotify 今天聽過的歌裡選一首。</p>
       <div id="pickArea"></div>
       <label class="toggle" id="allToggle" hidden><input type="checkbox" id="showAll"> <span data-i18n="pick.showAll">也顯示今天以前的最近播放</span></label>
+      <label class="field" for="nameInput" data-i18n="pick.name">顯示曲名（選填）</label>
+      <input type="text" id="nameInput" maxlength="200" autocomplete="off" placeholder="留空就用 Spotify 的曲名" data-i18n-attr="placeholder:pick.namePh">
       <label class="field" for="reasonInput" data-i18n="pick.reason">中選理由</label>
       <textarea id="reasonInput" rows="4" maxlength="500" placeholder="為什麼是這首？" data-i18n-attr="placeholder:pick.reasonPh"></textarea>
       <p class="msg" id="pickMsg"></p>
@@ -691,7 +693,7 @@
         "owner": "本人", "cancel": "取消", "login": "登入", "logout": "登出",
         "login.hint": "貼上 GitHub Fine-grained token（只開 ProHisin.github.io 這個 repo 的 Contents 讀寫權限）。token 只存在這台裝置的瀏覽器裡。",
         "pick.title": "今日の一曲", "pick.hint": "從 Spotify 今天聽過的歌裡選一首。",
-        "pick.showAll": "也顯示今天以前的最近播放", "pick.reason": "中選理由", "pick.reasonPh": "為什麼是這首？", "pick.save": "放上首頁",
+        "pick.showAll": "也顯示今天以前的最近播放", "pick.name": "顯示曲名（選填）", "pick.namePh": "留空就用 Spotify 的曲名", "pick.reason": "中選理由", "pick.reasonPh": "為什麼是這首？", "pick.save": "放上首頁",
         "pick.noToday": "今天還沒有聽歌紀錄（Spotify 只會記錄播放超過 30 秒的歌，可能晚幾分鐘出現）。",
         "pick.noRecent": "最近沒有播放紀錄。",
         "pick.noClientId": "還沒設定 Spotify Client ID（index.html 裡的 CONFIG.spotifyClientId）。",
@@ -722,7 +724,7 @@
         "owner": "Owner", "cancel": "Cancel", "login": "Sign in", "logout": "Sign out",
         "login.hint": "Paste a GitHub fine-grained token (with Contents read/write access to the ProHisin.github.io repo only). The token is stored only in this device's browser.",
         "pick.title": "Song of the Day", "pick.hint": "Pick one of the songs you played on Spotify today.",
-        "pick.showAll": "Also show recent plays from before today", "pick.reason": "Why this song", "pick.reasonPh": "Why this one?", "pick.save": "Post to home page",
+        "pick.showAll": "Also show recent plays from before today", "pick.name": "Display title (optional)", "pick.namePh": "Leave empty to use the Spotify title", "pick.reason": "Why this song", "pick.reasonPh": "Why this one?", "pick.save": "Post to home page",
         "pick.noToday": "No plays today yet (Spotify only records songs played for more than 30 seconds, and they can take a few minutes to show up).",
         "pick.noRecent": "No recent plays.",
         "pick.noClientId": "The Spotify Client ID isn't set yet (CONFIG.spotifyClientId in index.html).",
@@ -753,7 +755,7 @@
         "owner": "本人", "cancel": "キャンセル", "login": "ログイン", "logout": "ログアウト",
         "login.hint": "GitHub の Fine-grained token を貼り付けてください（ProHisin.github.io リポジトリの Contents 読み書き権限のみ）。token はこの端末のブラウザにだけ保存されます。",
         "pick.title": "今日の一曲", "pick.hint": "今日 Spotify で聴いた曲から一曲選んでください。",
-        "pick.showAll": "今日より前の再生履歴も表示", "pick.reason": "選んだ理由", "pick.reasonPh": "なぜこの曲？", "pick.save": "トップに載せる",
+        "pick.showAll": "今日より前の再生履歴も表示", "pick.name": "表示する曲名（任意）", "pick.namePh": "空欄なら Spotify の曲名を使います", "pick.reason": "選んだ理由", "pick.reasonPh": "なぜこの曲？", "pick.save": "トップに載せる",
         "pick.noToday": "今日の再生履歴はまだありません（Spotify は 30 秒以上再生した曲だけを記録し、反映まで数分かかることがあります）。",
         "pick.noRecent": "最近の再生履歴はありません。",
         "pick.noClientId": "Spotify Client ID が未設定です（index.html の CONFIG.spotifyClientId）。",
@@ -784,7 +786,7 @@
         "owner": "Владелец", "cancel": "Отмена", "login": "Войти", "logout": "Выйти",
         "login.hint": "Вставьте fine-grained токен GitHub (только с правом чтения и записи Contents для репозитория ProHisin.github.io). Токен хранится только в браузере этого устройства.",
         "pick.title": "Песня дня", "pick.hint": "Выберите одну из песен, которые вы слушали сегодня в Spotify.",
-        "pick.showAll": "Показать и прослушивания до сегодняшнего дня", "pick.reason": "Почему эта песня", "pick.reasonPh": "Почему именно она?", "pick.save": "Опубликовать на главной",
+        "pick.showAll": "Показать и прослушивания до сегодняшнего дня", "pick.name": "Название для показа (необязательно)", "pick.namePh": "Оставьте пустым, чтобы взять название из Spotify", "pick.reason": "Почему эта песня", "pick.reasonPh": "Почему именно она?", "pick.save": "Опубликовать на главной",
         "pick.noToday": "Сегодня ещё нет прослушиваний (Spotify учитывает только песни, прослушанные дольше 30 секунд, и они могут появиться через несколько минут).",
         "pick.noRecent": "Нет недавних прослушиваний.",
         "pick.noClientId": "Spotify Client ID ещё не задан (CONFIG.spotifyClientId в index.html).",
@@ -815,7 +817,7 @@
         "owner": "Chủ trang", "cancel": "Hủy", "login": "Đăng nhập", "logout": "Đăng xuất",
         "login.hint": "Dán GitHub fine-grained token (chỉ cấp quyền đọc/ghi Contents cho repo ProHisin.github.io). Token chỉ được lưu trong trình duyệt của thiết bị này.",
         "pick.title": "Bài hát hôm nay", "pick.hint": "Chọn một bài trong số những bài bạn đã nghe trên Spotify hôm nay.",
-        "pick.showAll": "Hiện cả những bài đã nghe trước hôm nay", "pick.reason": "Lý do chọn", "pick.reasonPh": "Vì sao là bài này?", "pick.save": "Đăng lên trang chủ",
+        "pick.showAll": "Hiện cả những bài đã nghe trước hôm nay", "pick.name": "Tên bài hiển thị (không bắt buộc)", "pick.namePh": "Để trống để dùng tên trên Spotify", "pick.reason": "Lý do chọn", "pick.reasonPh": "Vì sao là bài này?", "pick.save": "Đăng lên trang chủ",
         "pick.noToday": "Hôm nay chưa có lịch sử nghe (Spotify chỉ ghi lại bài đã phát quá 30 giây, và có thể vài phút sau mới hiện).",
         "pick.noRecent": "Không có lịch sử nghe gần đây.",
         "pick.noClientId": "Chưa thiết lập Spotify Client ID (CONFIG.spotifyClientId trong index.html).",
@@ -846,7 +848,7 @@
         "owner": "Inhaber", "cancel": "Abbrechen", "login": "Anmelden", "logout": "Abmelden",
         "login.hint": "Füge ein GitHub Fine-grained Token ein (nur mit Lese- und Schreibrechten für Contents im Repo ProHisin.github.io). Das Token wird nur im Browser dieses Geräts gespeichert.",
         "pick.title": "Song des Tages", "pick.hint": "Wähle einen Song, den du heute auf Spotify gehört hast.",
-        "pick.showAll": "Auch Wiedergaben vor heute anzeigen", "pick.reason": "Warum dieser Song", "pick.reasonPh": "Warum gerade dieser?", "pick.save": "Auf der Startseite zeigen",
+        "pick.showAll": "Auch Wiedergaben vor heute anzeigen", "pick.name": "Angezeigter Titel (optional)", "pick.namePh": "Leer lassen, um den Spotify-Titel zu verwenden", "pick.reason": "Warum dieser Song", "pick.reasonPh": "Warum gerade dieser?", "pick.save": "Auf der Startseite zeigen",
         "pick.noToday": "Heute noch keine Wiedergaben (Spotify erfasst nur Songs, die länger als 30 Sekunden liefen, und sie erscheinen evtl. erst nach ein paar Minuten).",
         "pick.noRecent": "Keine kürzlichen Wiedergaben.",
         "pick.noClientId": "Die Spotify Client ID ist noch nicht gesetzt (CONFIG.spotifyClientId in index.html).",
@@ -983,6 +985,8 @@
     let viewDate = "", calMonth = ""; // 正在看哪一天、月曆顯示哪個月（YYYY-MM）
 
     /* ---------- 顯示 ---------- */
+    // 自訂曲名（title）有填就用它，沒填就用 Spotify 的曲名
+    const songName = s => (s && s.title) || (s && s.track && s.track.name) || "";
     function render() {
       const sec = $("#song"), body = $("#songBody");
       const latest = songData.songs[0];
@@ -993,14 +997,14 @@
       const editBtn = IS_OWNER && cur === latest ? `<button type="button" class="btn" id="editSong">${cur && cur.date === localDate() ? t("song.change") : t("song.pick")}</button>` : "";
       if (!cur) { body.innerHTML = `<p class="song-empty">${esc(t("song.empty"))}</p><div class="more">${editBtn}</div>`; }
       else {
-        const t = cur.track;
+        const t = cur.track, name = songName(cur);
         const cover = t.image ? `<img src="${esc(t.image)}" alt="${esc(t.album)}" loading="lazy">` : "";
         body.innerHTML = `
           <article class="song">
-            <a class="cover" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(tr("song.listenAria", { name: t.name }))}">${cover}</a>
+            <a class="cover" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(tr("song.listenAria", { name }))}">${cover}</a>
             <div>
               <time class="date" datetime="${esc(cur.date)}">${esc(dotDate(cur.date))}</time>
-              <h3 class="name">${esc(t.name)}</h3>
+              <h3 class="name">${esc(name)}</h3>
               <p class="artist">${esc(t.artists)}${t.album ? ` ・ ${esc(t.album)}` : ""}</p>
               <blockquote>${esc(cur.reason)}</blockquote>
               <div class="actions">
@@ -1009,7 +1013,7 @@
               </div>
             </div>
           </article>
-          ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="${esc(tr("song.player", { name: t.name }))}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
+          ${/^[A-Za-z0-9]+$/.test(t.id || "") ? `<iframe class="player" title="${esc(tr("song.player", { name }))}" src="https://open.spotify.com/embed/track/${t.id}?utm_source=generator" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ""}
           ${calendar()}`;
         body.querySelectorAll(".cal [data-date]").forEach(el => el.onclick = () => { viewDate = el.dataset.date; render(); });
         body.querySelectorAll(".cal [data-step]").forEach(el => el.onclick = () => { calMonth = shiftMonth(calMonth, +el.dataset.step); render(); });
@@ -1030,7 +1034,7 @@
       for (let d = 1; d <= days; d++) {
         const date = `${calMonth}-${String(d).padStart(2, "0")}`, song = byDate.get(date);
         cells += song
-          ? `<button type="button" class="day has${date === viewDate ? " on" : ""}" data-date="${date}" title="${esc(song.track.name)}" aria-label="${esc(dotDate(date))}：${esc(song.track.name)}"${date === viewDate ? ' aria-current="date"' : ""}>${d}</button>`
+          ? `<button type="button" class="day has${date === viewDate ? " on" : ""}" data-date="${date}" title="${esc(songName(song))}" aria-label="${esc(dotDate(date))}：${esc(songName(song))}"${date === viewDate ? ' aria-current="date"' : ""}>${d}</button>`
           : `<span class="day">${d}</span>`;
       }
       return `
@@ -1162,7 +1166,9 @@
             <time datetime="${esc(p.playedAt)}">${localDate(p.playedAt) === today ? hhmm(p.playedAt) : dotDate(localDate(p.playedAt)).slice(5)}</time>
           </label></li>`).join("")}</ul>`;
         $("#pickArea").querySelectorAll("input[name=track]").forEach(i => i.onchange = () => {
+          const prev = chosen;
           chosen = plays.find(p => p.track.id === i.value).track; $("#pickSave").disabled = false;
+          if (prev && prev.id !== chosen.id) $("#nameInput").value = ""; // 換了另一首，原本打的曲名就不適用了
         });
       }
       $("#pickSave").disabled = !chosen;
@@ -1174,6 +1180,7 @@
       const isToday = cur && cur.date === localDate();
       chosen = isToday ? cur.track : null;
       $("#reasonInput").value = isToday ? cur.reason || "" : "";
+      $("#nameInput").value = isToday ? cur.title || "" : "";
       $("#showAll").checked = false;
       $("#allToggle").hidden = true;
       pickMsg("");
@@ -1203,6 +1210,8 @@
       if (!chosen) return;
       const entry = { date: localDate(), track: { ...chosen }, reason: $("#reasonInput").value.trim() };
       delete entry.track.thumb;
+      const title = $("#nameInput").value.trim();
+      if (title && title !== entry.track.name) entry.title = title;
       $("#pickSave").disabled = true; pickMsg(t("saving"));
       try { await saveSong(entry); viewDate = entry.date; calMonth = entry.date.slice(0, 7); render(); $("#pickDlg").close(); $("#song").scrollIntoView(); }
       catch (err) { pickMsg(err.message); $("#pickSave").disabled = false; }
@@ -1231,6 +1240,9 @@
 
     (async () => {
       const cb = await handleSpotifyCallback();
+      // /auth.js 是 module，會在這段之後才執行；等 DOMContentLoaded（module 已跑完、window.siteLoadDoc 已就緒）再讀資料，
+      // 不然第一次載入會直接讀到舊的 song.json
+      if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
       await loadSong();
       if (cb) { if (IS_OWNER) { await openPicker(); if (cb !== true) pickMsg(cb); } else spotifyCb = cb; }
     })();
